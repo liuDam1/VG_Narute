@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://chxumhuwgifib"]
+
+[ext_resource type="Script" uid="uid://bjlprcw33ewmm" path="res://ene_static/catus.gd" id="1_uibmq"]
+[ext_resource type="Texture2D" uid="uid://bt2ayrtpgfdhi" path="res://ene_static/cactus.png" id="2_6fwyo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhrj4"]
+size = Vector2(44, 70)
+
+[node name="Catus" type="Area2D" unique_id=169961714]
+script = ExtResource("1_uibmq")
+
+[node name="sprit_catus" type="Sprite2D" parent="." unique_id=1493183755]
+position = Vector2(1, -1)
+scale = Vector2(0.125, 0.14038086)
+texture = ExtResource("2_6fwyo")
+
+[node name="col_catus" type="CollisionShape2D" parent="." unique_id=2042289102]
+shape = SubResource("RectangleShape2D_qhrj4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

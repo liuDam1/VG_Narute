@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ck2y6xlrwaxcf"]
+
+[ext_resource type="Script" uid="uid://kf7awjh8gbyi" path="res://contador/contador.gd" id="1_f72jp"]
+[ext_resource type="Texture2D" uid="uid://cgnpvwyml1wib" path="res://coleccionable/img/Bronze_1.png" id="2_2ic0v"]
+
+[sub_resource type="Theme" id="Theme_m5oik"]
+default_font_size = 50
+
+[node name="Contador" type="Control" unique_id=325860672]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f72jp")
+
+[node name="hbox" type="HBoxContainer" parent="." unique_id=103485307]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 16.0
+offset_right = 112.0
+offset_bottom = 85.0
+
+[node name="lbl_contador" type="Label" parent="hbox" unique_id=575187507]
+layout_mode = 2
+theme = SubResource("Theme_m5oik")
+text = "0"
+
+[node name="imagen" type="Sprite2D" parent="hbox" unique_id=442175886]
+position = Vector2(-38.000004, 33.000004)
+scale = Vector2(0.10084977, 0.0935284)
+texture = ExtResource("2_2ic0v")

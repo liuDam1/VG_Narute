@@ -1,0 +1,65 @@
+[gd_scene load_steps=6 format=3 uid="uid://oiy185i40epx"]
+
+[ext_resource type="AudioStream" uid="uid://cdvqq8byiyycg" path="res://menu/naruto.mp3" id="1_4s60s"]
+[ext_resource type="Script" path="res://menu/menu.gd" id="1_shkde"]
+[ext_resource type="Texture2D" uid="uid://3b5g5juko2l5" path="res://menu/fondo.jpg" id="2_wkvh6"]
+[ext_resource type="FontFile" uid="uid://clk86dyb1ivht" path="res://menu/fuente.otf" id="3_ln3vs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5uid2"]
+line_spacing = 16.0
+font = ExtResource("3_ln3vs")
+font_size = 100
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shkde")
+
+[node name="audio_menu" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("1_4s60s")
+autoplay = true
+parameters/looping = true
+
+[node name="sprite_menu" type="Sprite2D" parent="."]
+position = Vector2(2, 3.00003)
+scale = Vector2(1.05926, 0.841415)
+texture = ExtResource("2_wkvh6")
+centered = false
+
+[node name="vbox_menu" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 492.0
+offset_right = 331.0
+offset_bottom = 627.0
+metadata/_edit_group_ = true
+
+[node name="lbl_opciones" type="Label" parent="vbox_menu"]
+layout_mode = 2
+text = "Opciones: "
+
+[node name="btn_start" type="Button" parent="vbox_menu"]
+layout_mode = 2
+text = "START"
+
+[node name="btn_exit" type="Button" parent="vbox_menu"]
+layout_mode = 2
+text = "EXIT"
+
+[node name="lbl_naruto" type="Label" parent="."]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 332.0
+offset_right = 325.0
+offset_bottom = 463.0
+text = "Naruti"
+label_settings = SubResource("LabelSettings_5uid2")
+
+[connection signal="pressed" from="vbox_menu/btn_start" to="." method="_on_btn_start_pressed"]
+[connection signal="pressed" from="vbox_menu/btn_exit" to="." method="_on_btn_end_pressed"]
